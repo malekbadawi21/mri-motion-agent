@@ -91,6 +91,17 @@ A running log of what was done, what was decided, and why. Newest entries go at 
   and/or train-split reference examples, validated on the 20 untouched dev participants.
 - Observed during the run: plain view almost always gave 1; boosted occasionally pushed expert-3 scans to 2.
 
+### 2026-10-15: Metrics-only baseline (no API cost)
+- Logistic regression (scaled, class_weight=balanced) on all 68 MRIQC metrics; trained on train, scored on dev.
+- Full dev (86 scans): kappa 0.77, accuracy 0.66, good-vs-not 0.83. Never confused 1 with 3.
+- Spike scans (30): kappa 0.66, accuracy 0.53, good-vs-not 0.73, 9/14 exact 3s.
+- Train-split medians: CJV, CNR, SNR, EFC change mostly between scores 2 and 3; FWHM shows no signal;
+  QI1 median is 0 for all scores.
+- Finding: metrics separate severe (3) well but blur 1 vs 2 (consistent with Pennington experience).
+  Haiku (boosted) is the mirror image: 27/30 on good-vs-not, but no exact 3s.
+  The two signals are complementary, which supports the combined agent design.
+- Caveat: baseline trained on 264 labeled scans; vision models were zero-shot.
+
 ---
 
 ## Open items
