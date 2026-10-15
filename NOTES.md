@@ -1,0 +1,101 @@
+# Project notes: MRI motion-rating agent (CSC 4700)
+
+A running log of what was done, what was decided, and why. Newest entries go at the bottom of the decision log.
+
+---
+
+## Data and splits
+
+- Dataset: MR-ART (OpenNeuro ds004173), T1-weighted 3D structural scans.
+- Labels: `scores.tsv` holds one consensus expert score per scan (1 = clinically good, 2 = medium, 3 = bad / unusable for clinical diagnosis). There are no separate per-rater scores, so no inter-rater comparison is possible.
+- 436 scored scans from 148 participants. Score counts: 129 / 109 / 198 (scores 1 / 2 / 3).
+- The recording condition (standard / headmotion1 / headmotion2) does not reliably predict the expert score, so the condition is not used as a label.
+- MRIQC image quality metrics come pre-computed in `group_T1w.tsv`. MRIQC does not need to be run.
+- Participant-level split (all of a person's scans stay in one split), seed 42: 89 train / 30 dev / 29 test participants. Frozen in `splits.csv`.
+  - Train: anything that learns from labels (metrics baseline, reference percentiles, any few-shot examples).
+  - Dev: design decisions (model choice, prompt, display settings).
+  - Test: used once at the end for reported results. Never used for tuning.
+
+## Spike sample
+
+- 10 dev participants (30 scans), chosen with seed 7 from dev participants that have all three runs:
+  sub-010769, sub-012322, sub-261051, sub-407309, sub-567742, sub-581638, sub-584264, sub-754183, sub-914102, sub-988653
+- Score counts in the spike: 10 / 6 / 14 (scores 1 / 2 / 3).
+- The sample was not re-drawn to get a "nicer" distribution, to avoid cherry-picking.
+- The other 20 dev participants are untouched by the spike and are reserved for checking any change made because of spike results.
+
+## Rendering decisions (`render.py`)
+
+- Scans reoriented to RAS with `nib.as_closest_canonical`. This reorders axes only; no resampling.
+- Six slices per montage: axial at 50 / 60 / 70% of the inferior-superior axis, sagittal at 35 / 50 / 65% of the left-right axis. Chosen by eye on one dev participant.
+- Justification for a few slices: MPRAGE is a 3D acquisition, so motion corrupts the whole volume rather than individual slices.
+- Plain window: white = 99th intensity percentile of the scan (per-scan normalization).
+- Boosted window: white = BOOST_FRACTION x the plain ceiling, so faint background artifacts become visible. Value used: TODO (record 0.05 or 0.10).
+- PNG (lossless) rather than JPEG, so compression artifacts can't mimic or hide motion ringing.
+- About 990 x 660 px per montage, roughly native resolution per panel.
+- No titles or labels in images, so nothing reveals the answer.
+- Voxel size check (`get_zooms()`): TODO (record the result).
+
+## Model selection
+
+- The OpenRouter key is provided by the class; usage should be efficient.
+- Strategy: start with the cheapest current vision model from each provider and move to a stronger model only if the cheap ones do poorly.
+  - openai/gpt-6-luna ($0.10 / $0.50 per 1M tokens)
+  - anthropic/claude-haiku-5.5 ($0.10 / $0.50)
+  - google/gemini-3.5-flash-lite ($0.30 / $2.50; Google has no model at the $0.10 tier, so this is not an exact price match)
+- Escalation rule, fixed before seeing spike results:
+  - Pass = quadratic-weighted kappa >= 0.40 in at least one display condition. TODO: confirm this threshold.
+  - Step 1: the three cheap models. If any passes, stop.
+  - Step 2 (only if none pass): add google/gemini-3.8-flash.
+  - Step 3 (only if Step 2 fails): add google/gemini-4-argon.
+  - If Argon also fails, treat it as a task limitation, not a model-size problem, and move to the metrics-led design.
+- Hard spending cap in `spike.py` (MAX_SPEND_USD = 2.00), counted across all runs from the log.
+
+## Go / no-go criteria (written before results)
+
+- Green: vision models separate scores 1 and 3 well above chance. Proceed with the full design.
+- Yellow: vision is weak but the MRIQC metrics separate the levels. Metrics carry the decision; images are supporting context.
+- Red: neither works. Rescope early and talk to the professor.
+
+---
+
+## Decision log
+
+### 2026-10-15: v1 test run (6 calls, 1 scan)
+- Scan: sub-010769 headmotion1 (expert score 3).
+- Plain image: all three models scored 1. Plain + boosted: Luna and Haiku scored 2, Flash-Lite scored 1.
+- Observations: with the boosted image, all three models described background banding or ghosting, but scored low because the anatomy still looked sharp. They saw the artifact but underrated it.
+- Reasoning at "low": only Luna reasoned (~97 tokens); Haiku and Flash-Lite logged 0, so the comparison was uneven.
+- Cost: $0.003 for 6 calls.
+
+### 2026-10-15: v2 changes, made before the full spike
+- Score definitions changed to MR-ART's clinical-usability scale (Narai et al. 2022): 1 = clinically good, 2 = medium, 3 = bad / unusable for clinical diagnosis. Source: dataset documentation, not the spike results.
+- Reasoning effort raised from "low" to "high" for all models, so every model reasons and the comparison is even. Cost impact is negligible at these prices.
+- MAX_TOKENS raised from 8000 to 16000 so reasoning can't crowd out the answer.
+- Prompt ending changed to "Examine both the brain and the background carefully". This is borderline: partly motivated by the v1 observations, but it doesn't change how scores are assigned.
+- Deliberately NOT added: any scoring rule written from the v1 errors (for example, "strong background artifacts mean a higher score"). If the full run shows consistent underrating, consider it for v3, tested on the 20 untouched dev participants.
+- v2 results are logged separately in `outputs/spike/results_v2.jsonl`.
+
+### 2026-10-15: v2 test run (6 calls, 1 scan)
+- All three models now reason (mean reasoning tokens: Haiku 274, Flash-Lite 624, Luna ~293).
+- Cost: $0.006 for 6 calls. Flash-Lite costs about 5x the others per call.
+
+### 2026-10-15: v2 full spike results (30 scans, 180 calls, $0.17)
+- Kappa (plain / plain+boosted): Haiku 0.05 / 0.55, Luna 0.26 / 0.47, Flash-Lite 0.42 / 0.37.
+- All three pass the kappa >= 0.40 rule, so escalation stops at step 1. Go/no-go: GREEN.
+- Haiku plain+boosted: all 14 expert-3 scans rated 2; 9/10 expert-1 scans rated 1. Correct ordering, compressed scale.
+- Pattern across models: correct ranking, almost never uses score 3 (underrates). Problem is calibration, not perception.
+- Boosted view raised kappa for Haiku (+0.50) and Luna (+0.21); Flash-Lite slightly lower (-0.05, noise).
+- Flash-Lite cost ~5x the others with no gain.
+- Decisions: default to plain+boosted; carry Haiku and Luna forward; address calibration via agent metrics
+  and/or train-split reference examples, validated on the 20 untouched dev participants.
+- Observed during the run: plain view almost always gave 1; boosted occasionally pushed expert-3 scans to 2.
+
+---
+
+## Open items
+
+- Free metrics-only baseline: logistic regression on MRIQC metrics, trained on train and scored on dev. This is the first non-LLM comparison for Dalton's state-of-the-art feedback.
+- Reasoning effort as a later ablation on the chosen model.
+- Plain vs. plain + boosted comparison, once full results are in.
+- Possible open-weight model for a local lab version (Qwen3 VL, Gemma 4); decide after the spike.
