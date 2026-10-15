@@ -1,0 +1,235 @@
+sub-010769_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0003, total $0.007]
+sub-010769_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0005, total $0.007]
+sub-010769_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.008]
+sub-010769_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.008]
+sub-010769_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0024, total $0.010]
+sub-010769_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0027, total $0.013]
+sub-010769_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.013]
+sub-010769_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0005, total $0.014]
+sub-010769_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.014]
+sub-010769_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.015]
+sub-010769_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0012, total $0.016]
+sub-010769_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0015, total $0.017]
+sub-012322_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 2 (expert 3) [$0.0003, total $0.018]
+sub-012322_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0005, total $0.018]
+sub-012322_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0003, total $0.019]
+sub-012322_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.019]
+sub-012322_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0016, total $0.021]
+sub-012322_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0029, total $0.024]
+sub-012322_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0002, total $0.024]
+sub-012322_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 3) [$0.0004, total $0.024]
+sub-012322_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.025]
+sub-012322_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.025]
+sub-012322_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 3) [$0.0010, total $0.026]
+sub-012322_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 3) [$0.0025, total $0.029]
+sub-012322_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0003, total $0.029]
+sub-012322_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0004, total $0.029]
+sub-012322_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.029]
+sub-012322_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.030]
+sub-012322_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0011, total $0.031]
+sub-012322_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0025, total $0.034]
+sub-261051_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0004, total $0.034]
+sub-261051_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0005, total $0.034]
+sub-261051_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.035]
+sub-261051_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0006, total $0.035]
+sub-261051_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0028, total $0.038]
+sub-261051_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 3) [$0.0033, total $0.042]
+sub-261051_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0003, total $0.042]
+sub-261051_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0006, total $0.043]
+sub-261051_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0003, total $0.043]
+sub-261051_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.043]
+sub-261051_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 3) [$0.0015, total $0.045]
+sub-261051_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 3) [$0.0024, total $0.047]
+sub-261051_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 2) [$0.0002, total $0.048]
+sub-261051_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 2) [$0.0003, total $0.048]
+sub-261051_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 2) [$0.0003, total $0.048]
+sub-261051_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 2) [$0.0005, total $0.049]
+sub-261051_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 2) [$0.0013, total $0.050]
+sub-261051_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 2) [$0.0025, total $0.052]
+sub-407309_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 1 (expert 2) [$0.0003, total $0.053]
+sub-407309_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 2) [$0.0004, total $0.053]
+sub-407309_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 2) [$0.0004, total $0.053]
+sub-407309_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 2) [$0.0005, total $0.054]
+sub-407309_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 2) [$0.0023, total $0.056]
+sub-407309_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 2) [$0.0028, total $0.059]
+sub-407309_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0003, total $0.059]
+sub-407309_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 3) [$0.0005, total $0.060]
+sub-407309_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.060]
+sub-407309_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0006, total $0.061]
+sub-407309_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0015, total $0.062]
+sub-407309_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0026, total $0.065]
+sub-407309_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.065]
+sub-407309_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0004, total $0.065]
+sub-407309_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.066]
+sub-407309_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.066]
+sub-407309_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0014, total $0.068]
+sub-407309_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0016, total $0.069]
+sub-567742_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0003, total $0.069]
+sub-567742_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0006, total $0.070]
+sub-567742_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.070]
+sub-567742_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 1) [$0.0005, total $0.071]
+sub-567742_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0016, total $0.073]
+sub-567742_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0025, total $0.075]
+sub-567742_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.075]
+sub-567742_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 1) [$0.0006, total $0.076]
+sub-567742_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.076]
+sub-567742_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0006, total $0.077]
+sub-567742_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0016, total $0.078]
+sub-567742_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0020, total $0.080]
+sub-567742_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.081]
+sub-567742_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0004, total $0.081]
+sub-567742_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.081]
+sub-567742_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.082]
+sub-567742_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0015, total $0.083]
+sub-567742_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0020, total $0.085]
+sub-581638_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 2 (expert 2) [$0.0005, total $0.086]
+sub-581638_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 2) [$0.0004, total $0.086]
+sub-581638_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 2 (expert 2) [$0.0005, total $0.087]
+sub-581638_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 2) [$0.0006, total $0.087]
+sub-581638_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 2) [$0.0015, total $0.089]
+sub-581638_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 2) [$0.0025, total $0.091]
+sub-581638_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0004, total $0.092]
+sub-581638_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0004, total $0.092]
+sub-581638_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.093]
+sub-581638_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.093]
+sub-581638_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0018, total $0.095]
+sub-581638_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0020, total $0.097]
+sub-581638_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.097]
+sub-581638_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0003, total $0.097]
+sub-581638_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.098]
+sub-581638_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.098]
+sub-581638_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0011, total $0.099]
+sub-581638_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0022, total $0.101]
+sub-584264_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 2 (expert 3) [$0.0003, total $0.102]
+sub-584264_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0004, total $0.102]
+sub-584264_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.103]
+sub-584264_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0006, total $0.103]
+sub-584264_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 3 (expert 3) [$0.0018, total $0.105]
+sub-584264_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0029, total $0.108]
+sub-584264_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 3 (expert 3) [$0.0003, total $0.108]
+sub-584264_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 3 (expert 3) [$0.0005, total $0.109]
+sub-584264_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 2 (expert 3) [$0.0004, total $0.109]
+sub-584264_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.110]
+sub-584264_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 3 (expert 3) [$0.0013, total $0.111]
+sub-584264_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 3 (expert 3) [$0.0015, total $0.112]
+sub-584264_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 2) [$0.0002, total $0.113]
+sub-584264_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 2) [$0.0007, total $0.113]
+sub-584264_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 2) [$0.0004, total $0.114]
+sub-584264_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 2) [$0.0004, total $0.114]
+sub-584264_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 2) [$0.0010, total $0.115]
+sub-584264_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 2) [$0.0023, total $0.117]
+sub-754183_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 2 (expert 3) [$0.0003, total $0.118]
+sub-754183_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0004, total $0.118]
+sub-754183_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.119]
+sub-754183_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0006, total $0.119]
+sub-754183_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0018, total $0.121]
+sub-754183_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0028, total $0.124]
+sub-754183_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 2 (expert 3) [$0.0003, total $0.124]
+sub-754183_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0005, total $0.124]
+sub-754183_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.125]
+sub-754183_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.125]
+sub-754183_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0017, total $0.127]
+sub-754183_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 2 (expert 3) [$0.0032, total $0.130]
+sub-754183_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.131]
+sub-754183_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0004, total $0.131]
+sub-754183_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.131]
+sub-754183_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0004, total $0.132]
+sub-754183_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0018, total $0.133]
+sub-754183_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0015, total $0.135]
+sub-914102_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 2 (expert 3) [$0.0004, total $0.135]
+sub-914102_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0004, total $0.136]
+sub-914102_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 2 (expert 3) [$0.0004, total $0.136]
+sub-914102_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0005, total $0.137]
+sub-914102_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 2 (expert 3) [$0.0019, total $0.139]
+sub-914102_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 3 (expert 3) [$0.0030, total $0.142]
+sub-914102_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 3) [$0.0004, total $0.142]
+sub-914102_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 3) [$0.0005, total $0.142]
+sub-914102_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 3) [$0.0004, total $0.143]
+sub-914102_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 3) [$0.0006, total $0.143]
+sub-914102_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 3) [$0.0023, total $0.146]
+sub-914102_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 3) [$0.0035, total $0.149]
+sub-914102_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.149]
+sub-914102_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0003, total $0.150]
+sub-914102_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0004, total $0.150]
+sub-914102_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0005, total $0.150]
+sub-914102_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0010, total $0.151]
+sub-914102_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0015, total $0.153]
+sub-988653_acq-headmotion1_T1w | openai/gpt-6-luna | plain -> 1 (expert 2) [$0.0003, total $0.153]
+sub-988653_acq-headmotion1_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 2) [$0.0004, total $0.154]
+sub-988653_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 2) [$0.0004, total $0.154]
+sub-988653_acq-headmotion1_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 2) [$0.0005, total $0.155]
+sub-988653_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 2) [$0.0024, total $0.157]
+sub-988653_acq-headmotion1_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 2) [$0.0019, total $0.159]
+sub-988653_acq-headmotion2_T1w | openai/gpt-6-luna | plain -> 1 (expert 2) [$0.0003, total $0.159]
+sub-988653_acq-headmotion2_T1w | openai/gpt-6-luna | plain+boosted -> 2 (expert 2) [$0.0006, total $0.160]
+sub-988653_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 2) [$0.0003, total $0.160]
+sub-988653_acq-headmotion2_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 2 (expert 2) [$0.0006, total $0.161]
+sub-988653_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 2) [$0.0010, total $0.162]
+sub-988653_acq-headmotion2_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 2) [$0.0027, total $0.164]
+sub-988653_acq-standard_T1w | openai/gpt-6-luna | plain -> 1 (expert 1) [$0.0002, total $0.164]
+sub-988653_acq-standard_T1w | openai/gpt-6-luna | plain+boosted -> 1 (expert 1) [$0.0004, total $0.165]
+sub-988653_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain -> 1 (expert 1) [$0.0003, total $0.165]
+sub-988653_acq-standard_T1w | anthropic/claude-haiku-5.5 | plain+boosted -> 1 (expert 1) [$0.0006, total $0.166]
+sub-988653_acq-standard_T1w | google/gemini-3.5-flash-lite | plain -> 1 (expert 1) [$0.0011, total $0.167]
+sub-988653_acq-standard_T1w | google/gemini-3.5-flash-lite | plain+boosted -> 1 (expert 1) [$0.0015, total $0.168]
+
+=== anthropic/claude-haiku-5.5 | plain | 30 scans ===
+model    1  2
+expert       
+1       10  0
+2        5  1
+3       12  2
+accuracy 0.37 | quadratic-weighted kappa 0.05
+mean model score by expert score: {1: 1.0, 2: 1.17, 3: 1.14}
+
+=== anthropic/claude-haiku-5.5 | plain+boosted | 30 scans ===
+model   1   2
+expert       
+1       9   1
+2       2   4
+3       0  14
+accuracy 0.43 | quadratic-weighted kappa 0.55
+mean model score by expert score: {1: 1.1, 2: 1.67, 3: 2.0}
+
+=== google/gemini-3.5-flash-lite | plain | 30 scans ===
+model    1  2  3
+expert          
+1       10  0  0
+2        4  2  0
+3        4  8  2
+accuracy 0.47 | quadratic-weighted kappa 0.42
+mean model score by expert score: {1: 1.0, 2: 1.33, 3: 1.86}
+
+=== google/gemini-3.5-flash-lite | plain+boosted | 30 scans ===
+model    1  2  3
+expert          
+1       10  0  0
+2        5  1  0
+3        5  7  2
+accuracy 0.43 | quadratic-weighted kappa 0.37
+mean model score by expert score: {1: 1.0, 2: 1.17, 3: 1.79}
+
+=== openai/gpt-6-luna | plain | 30 scans ===
+model    1  2  3
+expert          
+1       10  0  0
+2        5  1  0
+3        7  6  1
+accuracy 0.40 | quadratic-weighted kappa 0.26
+mean model score by expert score: {1: 1.0, 2: 1.17, 3: 1.57}
+
+=== openai/gpt-6-luna | plain+boosted | 30 scans ===
+model   1   2  3
+expert          
+1       9   1  0
+2       2   4  0
+3       2  11  1
+accuracy 0.47 | quadratic-weighted kappa 0.47
+mean model score by expert score: {1: 1.1, 2: 1.67, 3: 1.93}
+
+Cost and reasoning by model:
+                              calls  cost_usd  mean_reasoning_tokens
+model                                                               
+anthropic/claude-haiku-5.5       60    0.0264               232.5333
+google/gemini-3.5-flash-lite     60    0.1197               488.8333
+openai/gpt-6-luna                60    0.0222               274.9167
