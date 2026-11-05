@@ -8,10 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from mri_motion_agent.data import REPO_ROOT, load_dataset
-
-# Built from the repo root (not the current folder), so scripts work from any directory.
-SPLITS_PATH = REPO_ROOT / "splits.csv"
+from mri_motion_agent.data import load_dataset_with_splits
 
 
 def load_labeled_scans() -> tuple[pd.DataFrame, list[str]]:
@@ -19,10 +16,7 @@ def load_labeled_scans() -> tuple[pd.DataFrame, list[str]]:
 
     Scans with any missing metric are dropped, because the model can't score them.
     """
-    df = load_dataset()
-    splits = pd.read_csv(SPLITS_PATH)
-    # many_to_one: each participant has several scans but exactly one split row.
-    df = df.merge(splits, on="subject", validate="many_to_one")
+    df = load_dataset_with_splits()
 
     # Every numeric column except the label is an MRIQC metric.
     feature_cols = list(df.select_dtypes("number").columns.drop("score"))

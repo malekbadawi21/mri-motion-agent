@@ -12,6 +12,15 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = REPO_ROOT / "data" / "ds004173"
 SCORES_PATH = DATA_ROOT / "derivatives" / "scores.tsv"
 IQMS_PATH = DATA_ROOT / "derivatives" / "mriqc-0.16.1" / "group_T1w.tsv"
+SPLITS_PATH = REPO_ROOT / "splits.csv"
+
+# The 10 dev participants used in the Oct 15 spike (chosen by inspect_labels.py, seed 7).
+# Listed explicitly so the set can never silently change; the other 20 dev participants
+# are kept untouched for confirming anything designed from the spike results.
+SPIKE_SUBJECTS = [
+    "sub-010769", "sub-012322", "sub-261051", "sub-407309", "sub-567742",
+    "sub-581638", "sub-584264", "sub-754183", "sub-914102", "sub-988653",
+]
 
 
 def parse_bids_name(bids_name: str) -> tuple[str, str]:
@@ -68,3 +77,10 @@ def make_subject_split(
         else:
             assignment[subject] = "test"
     return assignment
+
+
+def load_dataset_with_splits() -> pd.DataFrame:
+    """Return load_dataset() plus each scan's split ("train", "dev" or "test") from splits.csv."""
+    splits = pd.read_csv(SPLITS_PATH)
+    # many_to_one: each participant has several scans but exactly one split row.
+    return load_dataset().merge(splits, on="subject", validate="many_to_one")

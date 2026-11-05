@@ -4,15 +4,11 @@ Trains a logistic regression on the train split and evaluates it on the dev spli
 plus the 10 spike participants for a direct comparison with the vision models.
 No API calls. Run with: uv run scripts/metrics_baseline.py
 """
-from mri_motion_agent.data import REPO_ROOT
+from mri_motion_agent.data import REPO_ROOT, SPIKE_SUBJECTS
 from mri_motion_agent.evaluate import agreement_report
 from mri_motion_agent.metrics_model import fit_metrics_model, load_labeled_scans
 
 OUT_PATH = REPO_ROOT / "outputs" / "baseline" / "metrics_baseline_predictions.csv"
-SPIKE_SUBJECTS = [
-    "sub-010769", "sub-012322", "sub-261051", "sub-407309", "sub-567742",
-    "sub-581638", "sub-584264", "sub-754183", "sub-914102", "sub-988653",
-]
 # MRIQC metrics designed to respond to motion, used for a per-metric look.
 MOTION_IQMS = ["qi_1", "efc", "cjv", "fwhm_avg", "cnr", "snr_total"]
 
