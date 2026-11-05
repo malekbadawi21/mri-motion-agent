@@ -133,6 +133,25 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Decision: keep the fusion rule as pre-registered (no changes designed from these results) and report it in the final comparison. The metrics baseline is now the bar the agent must beat.
 - Design lesson for the agent: the vision model is reliable for "clean" scans but misses some motion; it should not override metrics that clearly indicate motion.
 
+### 2026-11-04: Stronger-model screen (rule written before any run)
+- Question: does a stronger vision model rate motion severity better than Haiku, single-shot, with everything else fixed (prompt v2, plain+boosted, reasoning high)?
+- Models (verified live on OpenRouter Nov 4, all $2 / $10 per 1M tokens, 20x Haiku): anthropic/claude-sonnet-5.5, openai/gpt-6.1-sol, google/gemini-4-argon.
+- Scans: all 86 dev scans. Haiku's single-shot result on the same 86 (spike + untouched logs combined): kappa 0.53, accuracy 0.42, good-vs-not 0.86, 2 of 42 expert-3 scans rated 3.
+- Rule: a stronger model replaces Haiku as the agent's default only if its kappa on the 86 dev scans is at least 0.63 (Haiku + 0.10; smaller gaps are within noise at this sample size). If several pass, take the highest kappa; if two are within 0.05 of each other, take the cheaper per scan.
+- Reported for every model: kappa, accuracy, good-vs-not agreement, number of expert-3 scans rated 3, cost per scan.
+- Caveat: all dev scans have already informed design choices; only the final test run is a clean check.
+
+### 2026-11-04: Stronger-model screen results
+- All four models single-shot on dev, prompt v2, plain+boosted, reasoning_effort high. Compared on the 82 scans all four rated (compare_models.py).
+- Haiku 5.5: kappa 0.53, acc 0.41, good-vs-not 0.85, 2/40 expert-3s rated 3, 2 one-three swaps, $0.0005/scan, ~319 reasoning tokens.
+- Sonnet 5.5: kappa 0.52, acc 0.48, good-vs-not 0.76, 10/40, 7 swaps, $0.0078/scan, 0 reasoning tokens (none produced with either reasoning_effort or OpenRouter's reasoning object; diagnostic logged in outputs/diagnostics).
+- GPT-6.1 Sol: kappa 0.38, acc 0.41, good-vs-not 0.67, 6/40, 13 swaps, $0.0081/scan, ~244 reasoning tokens.
+- Gemini 4 Argon: kappa 0.71, acc 0.62, good-vs-not 0.87, 19/40, 1 swap, $0.0145/scan, ~779 reasoning tokens. Consistent across subsets (spike 30: 0.66; untouched 55: 0.73).
+- Rule (kappa >= 0.63): only Argon passes. Decision: google/gemini-4-argon becomes the agent's default vision model; Haiku stays as the cheap reference.
+- Same list price did not mean same quality: Sonnet and Sol (same $2/$10 as Argon) did not beat Haiku.
+- Exploratory only (rule not pre-registered with Argon; dev already used for design): fusion with Argon kappa 0.79 vs metrics 0.76 on 85 scans.
+- Spend after the screen: about $2.8 of the $20 cap.
+
 ---
 
 ## Open items
