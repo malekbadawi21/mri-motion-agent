@@ -30,7 +30,7 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Six slices per montage: axial at 50 / 60 / 70% of the inferior-superior axis, sagittal at 35 / 50 / 65% of the left-right axis. Chosen by eye on one dev participant.
 - Justification for a few slices: MPRAGE is a 3D acquisition, so motion corrupts the whole volume rather than individual slices.
 - Plain window: white = 99th intensity percentile of the scan (per-scan normalization).
-- Boosted window: white = BOOST_FRACTION x the plain ceiling, so faint background artifacts become visible. Value used: TODO (record 0.05 or 0.10).
+- Boosted window: white = BOOST_FRACTION x the plain ceiling, so faint background artifacts become visible. Value used: 0.10 (the value in `render.py` when the v2 spike ran).
 - PNG (lossless) rather than JPEG, so compression artifacts can't mimic or hide motion ringing.
 - About 990 x 660 px per montage, roughly native resolution per panel.
 - No titles or labels in images, so nothing reveals the answer.
@@ -102,11 +102,23 @@ A running log of what was done, what was decided, and why. Newest entries go at 
   The two signals are complementary, which supports the combined agent design.
 - Caveat: baseline trained on 264 labeled scans; vision models were zero-shot.
 
+### 2026-11-04: Status check, housekeeping, fixed-rule fusion baseline
+- No project work between Oct 16 and Nov 3 (checked GitHub and the local repo).
+- Working mode from here: goal-based sessions instead of a dated schedule. The goals for Nov 23 are a working end-to-end agent, a single test-set comparison against the metrics and fusion baselines, commented code, a README with run order, and slides.
+- BOOST_FRACTION recorded as 0.10 (the committed value the v2 spike used).
+- Refactor: the metrics model (`metrics_model.py`) and the agreement report (`evaluate.py`) moved into the package, so the metrics baseline, the fusion baseline and the agent all use the same model and the same metric definitions. Re-running `metrics_baseline.py` reproduced the Oct 15 dev predictions exactly.
+- Fusion rule (fixed before any fusion results, from the Oct 15 complementarity finding): if the vision model says 1, keep 1; otherwise take whichever of 2 or 3 the metrics model finds more probable.
+  - 2 vs. 3 comes from the existing three-class metrics model restricted to classes 2 and 3, so the fusion adds no new learned parameters.
+  - Rejected: training a separate binary 2-vs-3 classifier on train. It would be a second model to explain and defend for a small expected difference.
+- Fusion results on the 30 spike scans (dev; the rule was designed from these scans, so this is in-sample for the design and a small sample):
+  - Haiku plain+boosted: vision alone kappa 0.55, metrics alone 0.66, fusion 0.80 (accuracy 0.70, good-vs-not 0.90).
+  - Luna plain+boosted: vision alone 0.47, metrics alone 0.66, fusion 0.66.
+  - Fusion with Haiku is the number the agent should beat. It still needs confirming on the 20 untouched dev participants and is reported for real only on test.
+
 ---
 
 ## Open items
 
-- Free metrics-only baseline: logistic regression on MRIQC metrics, trained on train and scored on dev. This is the first non-LLM comparison for Dalton's state-of-the-art feedback.
 - Reasoning effort as a later ablation on the chosen model.
 - Plain vs. plain + boosted comparison, once full results are in.
 - Possible open-weight model for a local lab version (Qwen3 VL, Gemma 4); decide after the spike.
