@@ -224,3 +224,4 @@ data/
 outputs/
 *.nii   
 *.nii.gz
+.DS_Store
