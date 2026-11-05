@@ -38,6 +38,8 @@ def load_vision_scores(log_path: Path, model: str, condition: str) -> pd.DataFra
     if rows["bids_name"].duplicated().any():
         raise RuntimeError(f"{log_path} has more than one rating per scan for {model} / {condition}.")
     rows = rows.rename(columns={"score": "vision_score"})
+    # Failed calls leave an empty score, which makes pandas store the column as float (2.0);
+    # those rows are filtered out above, so convert the rest back to whole numbers.
     return rows[["bids_name", "expert_score", "vision_score"]].astype({"vision_score": int})
 
 
@@ -74,7 +76,9 @@ def main() -> None:
     scans["p2"] = proba[:, classes.index(2)]
     scans["p3"] = proba[:, classes.index(3)]
     scans["metrics_score"] = model.predict(scans[feature_cols])
-    # The metrics model's choice when only 2 and 3 are allowed (a tie goes to 2).
+    # The metrics model's choice when only 2 and 3 are allowed (a tie goes to 2). Dropping
+    # P(1) and rescaling the other two never changes which of them is larger, so comparing
+    # P(3) with P(2) directly gives the same answer.
     scans["metrics_2v3"] = np.where(scans["p3"] > scans["p2"], 3, 2)
 
     # The fusion rule itself.
