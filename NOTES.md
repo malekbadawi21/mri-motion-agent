@@ -115,6 +115,14 @@ A running log of what was done, what was decided, and why. Newest entries go at 
   - Luna plain+boosted: vision alone 0.47, metrics alone 0.66, fusion 0.66.
   - Fusion with Haiku is the number the agent should beat. It still needs confirming on the 20 untouched dev participants and is reported for real only on test.
 
+### 2026-11-04: Reusable vision rater (before any new API calls)
+- The v2 prompt, answer schema, image/message building and the API call moved from `spike.py` into `src/mri_motion_agent/vision.py`, word for word. The prompt text is unchanged, so `prompt_version` stays "v2". `spike.py` and the new `scripts/rate_scans.py` both use it.
+- Spend cap: the spike's $2 cap on its own log is replaced by a project-wide cap of $20 summed over every log in `outputs/` (Malek's acceptable range for the whole project is $20 to $50).
+- `rate_scans.py` options: `--split`, `--exclude-spike`, `--model`, `--condition`, `--limit`, `--max-spend`, `--dry-run` (renders and saves the images, no API call). The test split requires `--allow-test`.
+- Fixed: `spike.py`'s summary printed the cost table outside its `if`, which raised NameError when no costs were logged.
+- Fusion confirmation plan: Haiku only, plain+boosted, on the 20 dev participants not used in the spike (56 scans, about $0.03). Luna or a stronger model is a separate, labeled comparison later.
+- Success criterion, written before the run: fusion is confirmed if its quadratic-weighted kappa on those 56 scans is higher than the metrics model's kappa on the same scans. Both numbers get reported either way, with the small-sample caveat (20 participants).
+
 ---
 
 ## Open items
