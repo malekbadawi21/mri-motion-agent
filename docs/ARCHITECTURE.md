@@ -15,13 +15,18 @@ MR-ART (data/ds004173, gitignored)
                             │
            splits.csv ──────┤  (participant-level: train / dev / test, frozen)
                             ▼
+              data.load_dataset_with_splits()
+                            │
           metrics_model.load_labeled_scans()
                  │                           │
                  ▼                           ▼
    fit_metrics_model(train)          *.nii.gz ──► render.render_montage() ──► PNG
                  │                                                             │
                  ▼                                                             ▼
-        metrics predictions                                          vision model ratings
+        metrics predictions                            vision.rate_scan() (OpenRouter call)
+                 │                                                             │
+                 │                                                             ▼
+                 │                                                   vision model ratings
                  │                                                   (JSONL log per run)
                  └──────────────► fusion_baseline.py ◄─────────────────────────┘
                                          │
@@ -33,9 +38,10 @@ MR-ART (data/ds004173, gitignored)
 
 | Module | What it does |
 |---|---|
-| `data.py` | Loads `scores.tsv` and the MRIQC table, joins them on the scan name, and splits names like `sub-000103_acq-headmotion1_T1w` into participant and acquisition. `make_subject_split()` created `splits.csv` once; scripts now read the frozen file. |
+| `data.py` | Loads `scores.tsv` and the MRIQC table, joins them on the scan name, and splits names like `sub-000103_acq-headmotion1_T1w` into participant and acquisition. `load_dataset_with_splits()` adds each scan's split from the frozen `splits.csv` (created once by `make_subject_split()`). Also holds `SPIKE_SUBJECTS`, the 10 spike participants. |
 | `render.py` | Turns one scan into a 3 axial + 3 sagittal montage (PNG bytes). `plain` maps the 99th intensity percentile to white; `boosted` maps 10% of that to white, so faint background artifacts show up. |
 | `metrics_model.py` | The single definition of "the metrics model": loads scans with their split and metric columns, and fits a scaled, class-balanced logistic regression on train only. |
+| `vision.py` | Everything for one single-shot vision rating: the v2 prompt, the `MotionRating` answer schema, image and message building, the OpenRouter client, the API call with its log record, spend tracking across all logs, and a per-log summary. Shared by `spike.py`, `rate_scans.py` and later the agent. |
 | `evaluate.py` | The single definition of the agreement numbers: confusion table, accuracy, quadratic-weighted kappa, good-vs-not agreement. Every system is scored with it. |
 
 ## Scripts: `scripts/`
@@ -47,13 +53,15 @@ Run from the repo root with `uv run scripts/<name>.py`.
 | `smoke_test.py` | ~$0 | Confirms the OpenRouter key loads and a model answers. |
 | `inspect_labels.py` | none | Prints label facts, creates or loads `splits.csv`, lists the spike participants. |
 | `preview_render.py` | none | Writes plain and boosted montages for one participant, for tuning the display by eye. |
-| `spike.py` | ~$0.17 (done) | The Oct 15 feasibility spike: 30 dev scans, 3 cheap models, 2 display conditions. |
+| `spike.py` | ~$0.17 (done) | The Oct 15 feasibility spike: 30 dev scans, 3 cheap models, 2 display conditions. When every call is already logged it only prints the summary. |
+| `rate_scans.py` | ~$0.0005 per Haiku call | Rates one split (optionally without the spike participants) with one model and one display condition. Resumes, stops at the spend cap, `--dry-run` saves the images without calling the API, and the test split needs `--allow-test`. |
 | `metrics_baseline.py` | none | Trains the metrics model on train and reports it on dev. |
 | `fusion_baseline.py` | none | Combines logged vision ratings with the metrics model: vision decides 1 vs. not-1, metrics decide 2 vs. 3. |
 
 ## Conventions
 
 - **Splits.** Train is for anything learned from labels. Dev is for design choices. Test is used once, at the end. Scripts that fit on train refuse to score train scans.
+- **Spend cap.** Every script that calls the API first adds up the cost recorded in every log under `outputs/` and stops at the project-wide cap ($20 by default).
 - **Logs.** Every API call is one JSON line: scan, model, condition, `prompt_version`, score, observations, tokens and cost. A new prompt version gets a new log file, so results from different setups never mix.
 - **Paths** are built from `REPO_ROOT` (in `data.py`), so scripts work from any folder.
 - **Secrets.** The API key lives only in `.env` and is read with `os.getenv`.
