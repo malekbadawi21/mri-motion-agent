@@ -42,7 +42,7 @@ MR-ART (data/ds004173, gitignored)
 | `render.py` | Turns one scan into a 3 axial + 3 sagittal montage (PNG bytes). `plain` maps the 99th intensity percentile to white; `boosted` maps 10% of that to white, so faint background artifacts show up. |
 | `metrics_model.py` | The single definition of "the metrics model": loads scans with their split and metric columns, and fits a scaled, class-balanced logistic regression on train only. |
 | `vision.py` | Everything for one single-shot vision rating: the v2 prompt, the `MotionRating` answer schema, image and message building, the OpenRouter client, the API call with its log record, spend tracking across all logs, and a per-log summary. Shared by `spike.py`, `rate_scans.py` and later the agent. |
-| `evaluate.py` | The single definition of the agreement numbers: confusion table, accuracy, quadratic-weighted kappa, good-vs-not agreement. Every system is scored with it. |
+| `evaluate.py` | The single definition of the agreement numbers: `agreement_metrics()` returns kappa (quadratic-weighted), accuracy, good-vs-not agreement, expert 3s found, and 1↔3 swaps; `agreement_report()` prints them with a confusion table. Every system is scored with it. |
 
 ## Scripts: `scripts/`
 
@@ -55,6 +55,7 @@ Run from the repo root with `uv run scripts/<name>.py`.
 | `preview_render.py` | none | Writes plain and boosted montages for one participant, for tuning the display by eye. |
 | `spike.py` | ~$0.17 (done) | The Oct 15 feasibility spike: 30 dev scans, 3 cheap models, 2 display conditions. When every call is already logged it only prints the summary. |
 | `rate_scans.py` | ~$0.0005 per Haiku call | Rates one split (optionally without the spike participants) with one model and one display condition. Resumes, stops at the spend cap, `--dry-run` saves the images without calling the API, and the test split needs `--allow-test`. |
+| `compare_models.py` | none | Puts several models' single-shot ratings side by side on exactly the scans all of them rated, with cost and reasoning tokens per scan, and checks the step-up rule from NOTES.md. Saves the table to `outputs/comparison/`. |
 | `metrics_baseline.py` | none | Trains the metrics model on train and reports it on dev. |
 | `fusion_baseline.py` | none | Combines logged vision ratings with the metrics model: vision decides 1 vs. not-1, metrics decide 2 vs. 3. |
 
