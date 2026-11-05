@@ -123,6 +123,16 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Fusion confirmation plan: Haiku only, plain+boosted, on the 20 dev participants not used in the spike (56 scans, about $0.03). Luna or a stronger model is a separate, labeled comparison later.
 - Success criterion, written before the run: fusion is confirmed if its quadratic-weighted kappa on those 56 scans is higher than the metrics model's kappa on the same scans. Both numbers get reported either way, with the small-sample caveat (20 participants).
 
+### 2026-11-04: Fusion confirmation on the 20 untouched dev participants
+- Run: Haiku, plain+boosted, prompt v2, 56 scans from 20 dev participants not used in the spike (expert counts 17 / 11 / 28).
+- Vision alone: kappa 0.53, accuracy 0.41, good-vs-not 0.84. All 17 expert-1 scans rated 1, but 9 of 39 motion scans also rated 1 (7 expert-2, 2 expert-3).
+- Metrics alone: kappa 0.82, accuracy 0.73, good-vs-not 0.88.
+- Fusion: kappa 0.79, accuracy 0.75, good-vs-not 0.84.
+- Pre-written criterion (fusion kappa > metrics kappa): NOT met. Fusion is not confirmed. The gap (0.03) is within noise at this sample size.
+- The spike-scan advantage (0.80 vs. 0.66) came largely from metrics doing poorly on those 30 scans; it was in-sample for the rule's design.
+- Decision: keep the fusion rule as pre-registered (no changes designed from these results) and report it in the final comparison. The metrics baseline is now the bar the agent must beat.
+- Design lesson for the agent: the vision model is reliable for "clean" scans but misses some motion; it should not override metrics that clearly indicate motion.
+
 ---
 
 ## Open items
