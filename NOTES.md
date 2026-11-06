@@ -157,6 +157,17 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Caveat: all dev participants have informed earlier design choices; the single test run is the only clean check.
 - Run plan: --dry-run, --limit 1, --limit 5, then all dev. Expected about $0.03-0.05 per scan.
 
+### 2026-11-05: Agent v1 dev results (Argon, agent-v1, all 86 dev scans)
+- Success criteria (written 2026-11-04): agent kappa >= metrics kappa on the same scans, and no more 1<->3 swaps. BOTH MET: kappa 0.81 vs 0.77; swaps 0 vs 0.
+- Agent: accuracy 0.73, good-vs-not 0.85, 33/42 expert-3s rated 3. Metrics model: 0.66, 0.83, 31/42.
+- Paired participant bootstrap (2,000): agent - metrics kappa +0.05, 95% interval [-0.004, 0.117], agent ahead in 96% of resamples. Small sample (30 participants).
+- By subset: spike 30 agent 0.79 vs metrics 0.66; untouched 56 agent 0.83 vs metrics 0.82. Most of the edge is on the spike scans, where metrics were weak.
+- Agrees with metrics model on 88% of scans; on the 10 disagreements the agent was right 8 times, the metrics model 2.
+- Same 85 scans: agent 0.81 vs Argon single-shot 0.71 vs metrics 0.76.
+- Always 2 turns and all three data tools; verifier never triggered. $0.0286/scan, $2.46 total. 44 connection errors (no cost), all retried successfully.
+- Decision: agent v1 is frozen for the test run.
+- Caveat: dev has informed every design choice; the single test run is the only clean check.
+
 ## Open items
 
 - Reasoning effort as a later ablation on the chosen model.
