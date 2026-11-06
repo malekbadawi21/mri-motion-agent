@@ -135,6 +135,39 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 
 ---
 
+### 2026-11-04: Stronger-model screen (rule set before the runs)
+- Rule, set in chat before the first Sonnet call: on the dev scans, a stronger model replaces Haiku as the agent's default only if its kappa is at least Haiku + 0.10 (0.63); if several pass, highest kappa, and within 0.05 take the cheaper per scan.
+- Models (verified live on OpenRouter Nov 4, all $2 / $10 per 1M tokens, 20x Haiku): anthropic/claude-sonnet-5.5, openai/gpt-6.1-sol, google/gemini-4-argon. Single-shot, prompt v2, plain+boosted, reasoning_effort high.
+- Results on the 85 dev scans all four rated (compare_models.py; Argon has one scan with no successful call):
+  - Haiku 5.5: kappa 0.53, acc 0.41, good-vs-not 0.86, 2/42 expert-3s rated 3, 2 one-three swaps, $0.0005/scan, ~318 reasoning tokens.
+  - Sonnet 5.5: kappa 0.52, acc 0.47, good-vs-not 0.76, 10/42, 7 swaps, $0.0078/scan, 0 reasoning tokens (none with either reasoning_effort or OpenRouter's reasoning object; diagnostic in outputs/diagnostics).
+  - GPT-6.1 Sol: kappa 0.38, acc 0.41, good-vs-not 0.68, 6/42, 13 swaps, $0.0081/scan, ~244 reasoning tokens.
+  - Gemini 4 Argon: kappa 0.71, acc 0.62, good-vs-not 0.87, 20/42, 1 swap, $0.0145/scan, ~777 reasoning tokens. Consistent across subsets (spike 30: 0.66; untouched 55: 0.73).
+- Only Argon passes. Decision: google/gemini-4-argon is the agent's default vision model; Haiku stays as the cheap reference.
+- Same list price did not mean same quality: Sonnet and Sol did not beat Haiku.
+- Exploratory only (rule not pre-registered with Argon; dev already used for design): fusion with Argon kappa 0.79 vs metrics 0.76 on 85 scans.
+- Spend after the screen: about $2.80 of the $20 cap.
+
+### 2026-11-04: Agent v1 design and success criteria (before any agent run)
+- Model: google/gemini-4-argon. Prompt version agent-v1: the v2 scale wording, a description of each tool, and metric definitions from the MRIQC documentation ("IQMs for structural images"). No rules derived from dev errors.
+- Inputs: both display images in the first message. Tools: get_iqms (8 MRIQC metrics), compare_to_reference (percent of train scans rated 1, 2 and 3 below this scan's value, plus their medians), get_metrics_model_estimate (train-fitted metrics model probabilities), submit_rating (structured final answer). Tools are built per scan and hold only that scan's numbers; the reference is the train split.
+- Verifier: cited metric values must match the scan's values; a 2 or 3 must cite at least one metric. One retry; on the final (6th) turn the answer is kept and its problems logged.
+- Rejected: images behind a tool (more turns, and images inside tool results are handled inconsistently across providers); forcing submit_rating through tool_choice (some providers reject it while reasoning is on).
+- Success criteria (approved by Malek): on all dev scans, agent kappa >= the metrics model's kappa on the same scans (0.77 on full dev), and no more 1<->3 swaps than the metrics model (0). Reported either way: accuracy, good-vs-not, cost per scan, mean turns, verifier problems, agreement with the metrics model.
+- Caveat: all dev participants have informed earlier design choices; the single test run is the only clean check.
+- Run plan: --dry-run, --limit 1, --limit 5, then all dev. Expected about $0.03-0.05 per scan.
+
+### 2026-11-05: Agent v1 dev results (Argon, agent-v1, all 86 dev scans)
+- Success criteria (written 2026-11-04): agent kappa >= metrics kappa on the same scans, and no more 1<->3 swaps. BOTH MET: kappa 0.81 vs 0.77; swaps 0 vs 0.
+- Agent: accuracy 0.73, good-vs-not 0.85, 33/42 expert-3s rated 3. Metrics model: 0.66, 0.83, 31/42.
+- Paired participant bootstrap (2,000): agent - metrics kappa +0.05, 95% interval [-0.004, 0.117], agent ahead in 96% of resamples. Small sample (30 participants).
+- By subset: spike 30 agent 0.79 vs metrics 0.66; untouched 56 agent 0.83 vs metrics 0.82. Most of the edge is on the spike scans, where metrics were weak.
+- Agrees with metrics model on 88% of scans; on the 10 disagreements the agent was right 8 times, the metrics model 2.
+- Same 85 scans: agent 0.81 vs Argon single-shot 0.71 vs metrics 0.76.
+- Always 2 turns and all three data tools; verifier never triggered. $0.0286/scan, $2.46 total. 44 connection errors (no cost), all retried successfully.
+- Decision: agent v1 is frozen for the test run.
+- Caveat: dev has informed every design choice; the single test run is the only clean check.
+
 ## Open items
 
 - Reasoning effort as a later ablation on the chosen model.
