@@ -34,7 +34,7 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - PNG (lossless) rather than JPEG, so compression artifacts can't mimic or hide motion ringing.
 - About 990 x 660 px per montage, roughly native resolution per panel.
 - No titles or labels in images, so nothing reveals the answer.
-- Voxel size check (`get_zooms()`): TODO (record the result).
+- Voxel size check (`get_zooms()`): all 172 dev and test scans are 1 mm isotropic, 192 x 256 x 256 (checked 2026-11-30).
 
 ## Model selection
 
@@ -44,7 +44,7 @@ A running log of what was done, what was decided, and why. Newest entries go at 
   - anthropic/claude-haiku-5.5 ($0.10 / $0.50)
   - google/gemini-3.5-flash-lite ($0.30 / $2.50; Google has no model at the $0.10 tier, so this is not an exact price match)
 - Escalation rule, fixed before seeing spike results:
-  - Pass = quadratic-weighted kappa >= 0.40 in at least one display condition. TODO: confirm this threshold.
+  - Pass = quadratic-weighted kappa >= 0.40 in at least one display condition (confirmed 2026-11-30).
   - Step 1: the three cheap models. If any passes, stop.
   - Step 2 (only if none pass): add google/gemini-3.8-flash.
   - Step 3 (only if Step 2 fails): add google/gemini-4-argon.
@@ -168,15 +168,30 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Decision: agent v1 is frozen for the test run.
 - Caveat: dev has informed every design choice; the single test run is the only clean check.
 
-## Open items
-
-- Reasoning effort as a later ablation on the chosen model.
-- Plain vs. plain + boosted comparison, once full results are in.
-- Possible open-weight model for a local lab version (Qwen3 VL, Gemma 4); decide after the spike.
-
 ### 2026-11-30: Test-run plan (written before any test call)
 - Agent v1 is frozen (gemini-4-argon, agent-v1). No changes after this entry.
 - Rate all 86 test scans once with: metrics model, Haiku single-shot (plain+boosted, v2), fusion (pre-registered rule), Argon single-shot, agent v1.
 - Primary claim: agent kappa >= metrics kappa and 1<->3 swaps <= metrics, on test. Reported either way.
 - Also report accuracy, good-vs-not, expert-3s rated 3, cost/scan, and a paired participant bootstrap (2,000) for agent - metrics.
 - Expected cost ~$3.8 (project ~$9 of $20). Model IDs and run dates recorded with results.
+
+### 2026-11-30: Final report, demo and README (patch 06; before looking at any test result)
+- `scripts/final_report.py`: all five systems scored with `agreement_metrics()` on the scans every one rated; the success-criteria check on every scan the agent rated; paired participant bootstrap (2,000, seed 42); overrides; kappa by acquisition (and spike vs. untouched on dev); figures in `outputs/final/`. Checks that the metrics model it fits gives the same score the agent's tool reported on every scan.
+- Built and checked on dev only. It reproduces the Nov 5 numbers: agent 0.81 vs metrics 0.77 (86 scans), swaps 0 vs 0, same 10 overrides (agent right 8); 0.81 / 0.71 / 0.76 for agent / Argon single-shot / metrics on the 85 scans all systems rated; spike subset 0.79 vs 0.66.
+- Bootstrap with seed 42: +0.049, 95% interval [-0.006, +0.109], agent ahead in 95% of resamples. Nov 5 gave [-0.004, +0.117] and 96% with an unrecorded seed; same conclusion. The test bootstrap uses seed 42.
+- The untouched subset in the report has 55 scans, not 56: one dev scan has no Argon single-shot rating, and the subset table uses the scans every system rated.
+- `scripts/demo.py`: replays a logged agent run (images and tool answers recomputed from the data, so no API call) or runs one scan live into `outputs/demo/`, never into the results logs.
+- Shared `results.py` (log reading, label check, fusion rule) now used by `compare_models.py` and `fusion_baseline.py`; both reproduce their earlier output byte for byte.
+- Spike pass bar: kappa >= 0.40 confirmed as the bar that was set before the spike and applied to it.
+- Voxel size: all 172 dev and test scans are 1.0 x 1.0 x 1.0 mm, 192 x 256 x 256 voxels.
+- README rewritten: setup, data download, run order, every command-line option, demo, outputs, model IDs, prices and run dates.
+
+## Open items
+
+Not done, cut for time on 2026-11-30 (future work):
+- Agent without the metrics-model estimate tool, to test how much it relies on that number.
+- Agent with Haiku, to test whether the harness helps a weak model.
+- Reasoning effort as an ablation on Argon; run-to-run consistency on a subset.
+- An open-weight model for a local lab version (Qwen3 VL, Gemma 4), so scans need not leave the lab.
+
+Answered: plain vs. plain + boosted (the boosted view helped 2 of 3 models in the Oct 15 spike; Haiku 0.05 -> 0.55).

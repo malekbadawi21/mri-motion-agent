@@ -15,12 +15,12 @@ Run with: uv run scripts/fusion_baseline.py
 import argparse
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from mri_motion_agent.data import REPO_ROOT
 from mri_motion_agent.evaluate import agreement_report
 from mri_motion_agent.metrics_model import fit_metrics_model, load_labeled_scans
+from mri_motion_agent.results import fuse
 
 DEFAULT_LOG = REPO_ROOT / "outputs" / "spike" / "results_v2.jsonl"
 DEFAULT_MODEL = "anthropic/claude-haiku-5.5"  # best spike result (kappa 0.55 with the boosted view)
@@ -76,13 +76,7 @@ def main() -> None:
     scans["p2"] = proba[:, classes.index(2)]
     scans["p3"] = proba[:, classes.index(3)]
     scans["metrics_score"] = model.predict(scans[feature_cols])
-    # The metrics model's choice when only 2 and 3 are allowed (a tie goes to 2). Dropping
-    # P(1) and rescaling the other two never changes which of them is larger, so comparing
-    # P(3) with P(2) directly gives the same answer.
-    scans["metrics_2v3"] = np.where(scans["p3"] > scans["p2"], 3, 2)
-
-    # The fusion rule itself.
-    scans["fused_score"] = np.where(scans["vision_score"] == 1, 1, scans["metrics_2v3"])
+    scans["fused_score"] = fuse(scans["vision_score"], scans["p2"], scans["p3"])
 
     splits_present = ", ".join(sorted(scans["split"].unique()))
     print(f"\nScans: {len(scans)} from {scans['subject'].nunique()} participants "
