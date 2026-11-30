@@ -173,3 +173,10 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Reasoning effort as a later ablation on the chosen model.
 - Plain vs. plain + boosted comparison, once full results are in.
 - Possible open-weight model for a local lab version (Qwen3 VL, Gemma 4); decide after the spike.
+
+### 2026-11-30: Test-run plan (written before any test call)
+- Agent v1 is frozen (gemini-4-argon, agent-v1). No changes after this entry.
+- Rate all 86 test scans once with: metrics model, Haiku single-shot (plain+boosted, v2), fusion (pre-registered rule), Argon single-shot, agent v1.
+- Primary claim: agent kappa >= metrics kappa and 1<->3 swaps <= metrics, on test. Reported either way.
+- Also report accuracy, good-vs-not, expert-3s rated 3, cost/scan, and a paired participant bootstrap (2,000) for agent - metrics.
+- Expected cost ~$3.8 (project ~$9 of $20). Model IDs and run dates recorded with results.
