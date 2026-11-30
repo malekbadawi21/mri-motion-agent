@@ -13,8 +13,8 @@ import argparse
 
 import pandas as pd
 
-from mri_motion_agent.data import load_dataset_with_splits
 from mri_motion_agent.evaluate import agreement_metrics
+from mri_motion_agent.results import load_vision_ratings, with_dataset_labels
 from mri_motion_agent.vision import OUTPUTS_DIR, PROMPT_VERSION
 
 DEFAULT_MODELS = [
@@ -27,17 +27,6 @@ BASELINE_MODEL = "anthropic/claude-haiku-5.5"
 STEP_UP_MARGIN = 0.10  # from the rule in NOTES.md (2026-11-04), written before any run
 
 
-def load_ratings(condition: str, prompt_version: str) -> pd.DataFrame:
-    """Return every successful rating for one condition and prompt version, across all logs."""
-    paths = [OUTPUTS_DIR / "spike" / "results_v2.jsonl", *sorted((OUTPUTS_DIR / "ratings").glob("*.jsonl"))]
-    logs = [pd.read_json(path, lines=True) for path in paths if path.exists()]
-    ratings = pd.concat(logs, ignore_index=True)
-    keep = (ratings["error"].isna()
-            & (ratings["condition"] == condition)
-            & (ratings["prompt_version"] == prompt_version))
-    return ratings[keep]
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -48,7 +37,7 @@ def main() -> None:
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     args = parser.parse_args()
 
-    ratings = load_ratings(args.condition, args.prompt_version)
+    ratings = load_vision_ratings(args.condition, args.prompt_version)
     ratings = ratings[ratings["model"].isin(args.models)]
 
     # Two successful ratings of one scan by one model would make its score ambiguous.
@@ -56,15 +45,8 @@ def main() -> None:
     if dupes.any():
         raise RuntimeError(f"{dupes.sum()} scans were rated twice by the same model; check the logs.")
 
-    # Take the split and the expert label from the dataset itself, not from the logs.
-    # In the logs "score" is the model's answer, so the dataset's label is renamed first.
-    scans = load_dataset_with_splits()[["bids_name", "split", "score"]].rename(
-        columns={"score": "dataset_score"})
-    # Older logs (the Oct 15 spike) have no "split" field, so the logs' own copy is dropped.
-    ratings = ratings.drop(columns=["split"], errors="ignore")
-    ratings = ratings.merge(scans, on="bids_name", how="inner", validate="many_to_one")
-    if (ratings["expert_score"] != ratings["dataset_score"]).any():
-        raise RuntimeError("Expert scores in the logs disagree with scores.tsv.")
+    # Take the split from the dataset itself, and check the logged labels against it.
+    ratings = with_dataset_labels(ratings)
     ratings = ratings[ratings["split"] == args.split]
 
     present = [m for m in args.models if m in set(ratings["model"])]
