@@ -50,7 +50,24 @@ so these numbers are not a clean estimate; the single test run is.
 | Argon single-shot | 0.71 | 0.62 | 20 / 42 | 1 | $0.0145 |
 | **Agent v1 (Argon + tools)** | **0.81** | **0.73** | **33 / 42** | **0** | $0.0286 |
 
-Test-split results are added here after the single test run (plan in `NOTES.md`, 2026-11-30).
+**Test split** (86 scans, 29 participants), the single run of every system on Nov 30 – Dec 1, 2026,
+with the success criteria and analysis written before it (`NOTES.md`, 2026-11-04 and 2026-11-30):
+
+| System (all 86 test scans) | Quadratic κ | Accuracy | Expert 3s found | 1↔3 swaps | Cost / scan |
+|---|---|---|---|---|---|
+| Metrics model | 0.77 | 0.72 | 29 / 35 | 1 | $0 |
+| Haiku single-shot | 0.52 | 0.43 | 1 / 35 | 1 | $0.0005 |
+| Fusion (Haiku + metrics) | 0.79 | 0.72 | 28 / 35 | 1 | $0.0005 |
+| Argon single-shot | 0.72 | 0.70 | 20 / 35 | 2 | $0.0146 |
+| **Agent v1 (Argon + tools)** | **0.82** | **0.79** | **31 / 35** | **1** | $0.0310 |
+
+- Both pre-registered criteria were met on test (κ ≥ metrics model, swaps ≤ metrics model).
+- Agent minus metrics κ: +0.044, 95% participant-bootstrap interval [−0.020, +0.121], agent ahead in
+  91% of resamples. The direction matches dev, but with 29 participants the gap is not conclusive.
+- Giving Argon the tools raised κ from 0.72 to 0.82, the same +0.10 as on dev.
+- The agent agreed with the metrics model on 81% of scans; on the 16 scans where it overrode the
+  model's estimate, it matched the expert 11 times and the model 5.
+
 Reproduce either table with `uv run scripts/final_report.py --split dev` (or `--split test`).
 
 ## Setup

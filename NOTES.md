@@ -186,6 +186,25 @@ A running log of what was done, what was decided, and why. Newest entries go at 
 - Voxel size: all 172 dev and test scans are 1.0 x 1.0 x 1.0 mm, 192 x 256 x 256 voxels.
 - README rewritten: setup, data download, run order, every command-line option, demo, outputs, model IDs, prices and run dates.
 
+### 2026-12-01: Test results (the single run of all five systems, per the 2026-11-30 plan)
+- Runs: Haiku single-shot Nov 30; agent v1 Nov 30 to Dec 1; Argon single-shot Dec 1. Every system rated all 86 test scans (29 participants); no errors, no duplicates. The agent run was stopped and resumed twice (leaving class; one API call hung) and Argon single-shot once (the Mac slept); resuming retried only unlogged scans. Models anthropic/claude-haiku-5.5 and google/gemini-4-argon, prices unchanged since Nov 4.
+- Results (86 scans; kappa, accuracy, good-vs-not, expert-3s rated 3, 1<->3 swaps, cost/scan):
+  - Metrics model: 0.77, 0.72, 0.84, 29/35, 1, $0
+  - Haiku single-shot: 0.52, 0.43, 0.81, 1/35, 1, $0.0005
+  - Fusion (Haiku + metrics): 0.79, 0.72, 0.81, 28/35, 1, $0.0005
+  - Argon single-shot: 0.72, 0.70, 0.86, 20/35, 2, $0.0146
+  - Agent v1: 0.82, 0.79, 0.90, 31/35, 1, $0.0310
+- Pre-registered claim (2026-11-04): BOTH MET on test. Kappa 0.82 vs metrics 0.77; swaps 1 vs 1. Same direction and size as dev (0.81 vs 0.77).
+- Paired participant bootstrap (2,000, seed 42): agent - metrics kappa +0.044, 95% interval [-0.020, +0.121], agent ahead in 91% of resamples. The interval includes 0: consistent with dev, not conclusive at 29 participants.
+- The tools add over the same model: agent 0.82 vs Argon single-shot 0.72 (dev: 0.81 vs 0.71).
+- Overrides: the agent agreed with the metrics model on 81% of scans; on the 16 overrides it was right 11 times, the metrics model 5. Of the agent's 5 wrong overrides, 4 rated a scan more severe than the expert.
+- Most of the gain is in the middle score: expert-2 scans rated 2, agent 18/26 vs metrics 14/26.
+- Kappa by acquisition (about 29 scans each, so noisy, and kappa is low inside a condition because the scores vary less): standard agent 0.31 vs metrics -0.01; headmotion2 0.42 vs 0.09; headmotion1 0.56 vs 0.66.
+- Fusion 0.79 vs metrics 0.77 on test, after failing its dev confirmation (0.79 vs 0.82): a small difference that does not point one way.
+- Agent behavior matched dev: always 2 turns and all three data tools; the verifier never triggered; mean 1,304 reasoning tokens.
+- Cost: test run $3.98 (agent $2.67, Argon single-shot $1.26, Haiku $0.05). Project total $9.24 of the $20 cap.
+- Infrastructure issue: the OpenAI client has no request timeout, so the SDK default (10 minutes, 2 retries) let one hung call stall a run for ~30 minutes. Logging each scan as it finishes made every stop free to resume. Future fix: set a timeout on the client.
+
 ## Open items
 
 Not done, cut for time on 2026-11-30 (future work):
